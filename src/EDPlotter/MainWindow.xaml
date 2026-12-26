@@ -1,0 +1,1306 @@
+<Window x:Class="EDPlotter.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:EDPlotter"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="EDPlotter"
+        Width="940"
+        Height="720"
+        MinWidth="840"
+        MinHeight="620"
+        WindowStartupLocation="Manual"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        FontSize="14"
+        Background="{DynamicResource WindowBrush}">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0"
+                            ResizeBorderThickness="6"
+                            CornerRadius="0"
+                            GlassFrameThickness="0" />
+    </shell:WindowChrome.WindowChrome>
+    <Window.Resources>
+        <SolidColorBrush x:Key="WindowBrush" Color="#050505"/>
+        <SolidColorBrush x:Key="PanelBrush" Color="#0D0D0D"/>
+        <SolidColorBrush x:Key="PanelAltBrush" Color="#171717"/>
+        <SolidColorBrush x:Key="BorderBrushSoft" Color="#383838"/>
+        <SolidColorBrush x:Key="TextBrush" Color="#F5F5F5"/>
+        <SolidColorBrush x:Key="MutedTextBrush" Color="#A6A6A6"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="AccentDarkBrush" Color="#292929"/>
+        <SolidColorBrush x:Key="GoodBrush" Color="#D6D6D6"/>
+        <SolidColorBrush x:Key="WarningBrush" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="CompletedBrush" Color="#191919"/>
+        <SolidColorBrush x:Key="NextBrush" Color="#252525"/>
+        <SolidColorBrush x:Key="CurrentSystemBrush" Color="#303030"/>
+        <SolidColorBrush x:Key="LowFillBrush" Color="#4A4A4A"/>
+        <SolidColorBrush x:Key="MidFillBrush" Color="#888888"/>
+        <SolidColorBrush x:Key="HighFillBrush" Color="#F5F5F5"/>
+        <SolidColorBrush x:Key="InputSurfaceBrush" Color="#111111"/>
+        <SolidColorBrush x:Key="InputSurfaceMutedBrush" Color="#171717"/>
+        <SolidColorBrush x:Key="InputTextBrush" Color="#F5F5F5"/>
+        <SolidColorBrush x:Key="InputHoverBrush" Color="#303030"/>
+        <SolidColorBrush x:Key="InputSelectedBrush" Color="#454545"/>
+        <SolidColorBrush x:Key="{x:Static SystemColors.WindowBrushKey}" Color="#111111"/>
+        <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#171717"/>
+        <SolidColorBrush x:Key="{x:Static SystemColors.ControlTextBrushKey}" Color="#F5F5F5"/>
+        <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#000000"/>
+
+        <Style TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <Style TargetType="{x:Type Label}">
+            <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
+            <Setter Property="Padding" Value="0,0,6,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <Style TargetType="{x:Type TextBox}">
+            <Setter Property="Background" Value="{DynamicResource PanelAltBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushSoft}" />
+            <Setter Property="CaretBrush" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="Padding" Value="7,4" />
+            <Setter Property="Margin" Value="4,3" />
+            <Setter Property="MinHeight" Value="28" />
+        </Style>
+
+        <Style TargetType="{x:Type ComboBox}">
+            <Setter Property="Background" Value="{DynamicResource InputSurfaceBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource InputTextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushSoft}" />
+            <Setter Property="Padding" Value="5,3" />
+            <Setter Property="Margin" Value="4,3" />
+            <Setter Property="MinHeight" Value="28" />
+        </Style>
+
+        <Style TargetType="{x:Type ComboBoxItem}">
+            <Setter Property="Background" Value="{DynamicResource InputSurfaceMutedBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource InputTextBrush}" />
+            <Setter Property="Padding" Value="8,5" />
+            <Style.Triggers>
+                <Trigger Property="IsHighlighted" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource InputHoverBrush}" />
+                    <Setter Property="Foreground" Value="{DynamicResource InputTextBrush}" />
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource InputSelectedBrush}" />
+                    <Setter Property="Foreground" Value="{DynamicResource InputTextBrush}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="{x:Type CheckBox}">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Margin" Value="4,3" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <Style TargetType="{x:Type Button}">
+            <Setter Property="Background" Value="{DynamicResource PanelAltBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushSoft}" />
+            <Setter Property="Padding" Value="10,5" />
+            <Setter Property="Margin" Value="4,3" />
+            <Setter Property="MinHeight" Value="28" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#303030" />
+                    <Setter Property="BorderBrush" Value="#FFFFFF" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#454545" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Foreground" Value="#777777" />
+                    <Setter Property="BorderBrush" Value="#292929" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="{x:Type Button}">
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="Foreground" Value="#000000" />
+            <Setter Property="BorderBrush" Value="#FFFFFF" />
+            <Setter Property="Padding" Value="12,5" />
+            <Setter Property="Margin" Value="4,3" />
+            <Setter Property="MinHeight" Value="28" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#D9D9D9" />
+                    <Setter Property="BorderBrush" Value="#FFFFFF" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#BFBFBF" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="{x:Type GroupBox}">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushSoft}" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+            <Setter Property="Padding" Value="8" />
+        </Style>
+
+        <Style TargetType="{x:Type TabControl}">
+            <Setter Property="Background" Value="{DynamicResource WindowBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushSoft}" />
+        </Style>
+
+        <Style TargetType="{x:Type TabItem}">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type TabItem}">
+                        <Border x:Name="TabBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{DynamicResource BorderBrushSoft}"
+                                BorderThickness="1,1,1,0"
+                                Padding="{TemplateBinding Padding}"
+                                Margin="0,0,3,0">
+                            <ContentPresenter x:Name="ContentSite"
+                                              ContentSource="Header"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="TabBorder" Property="Background" Value="#292929" />
+                                <Setter TargetName="TabBorder" Property="BorderBrush" Value="#FFFFFF" />
+                                <Setter Property="Foreground" Value="#FFFFFF" />
+                                <Setter Property="FontWeight" Value="SemiBold" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="TabBorder" Property="BorderBrush" Value="#A6A6A6" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="{x:Type DataGrid}">
+            <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushSoft}" />
+            <Setter Property="GridLinesVisibility" Value="Horizontal" />
+            <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource BorderBrushSoft}" />
+            <Setter Property="VerticalGridLinesBrush" Value="{DynamicResource BorderBrushSoft}" />
+            <Setter Property="RowBackground" Value="{DynamicResource PanelBrush}" />
+            <Setter Property="AlternatingRowBackground" Value="{DynamicResource PanelAltBrush}" />
+            <Setter Property="HeadersVisibility" Value="Column" />
+            <Setter Property="CanUserAddRows" Value="False" />
+            <Setter Property="AutoGenerateColumns" Value="False" />
+            <Setter Property="SelectionMode" Value="Single" />
+            <Setter Property="SelectionUnit" Value="FullRow" />
+        </Style>
+
+        <Style TargetType="{x:Type DataGridColumnHeader}">
+            <Setter Property="Background" Value="{DynamicResource PanelAltBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushSoft}" />
+            <Setter Property="Padding" Value="6,5" />
+        </Style>
+
+        <Style TargetType="{x:Type DataGridCell}">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushSoft}" />
+            <Setter Property="Padding" Value="4,2" />
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#FFFFFF" />
+                    <Setter Property="Foreground" Value="#000000" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="{x:Type DataGridRow}">
+            <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Completed}" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource CompletedBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsNext}" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource NextBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource CurrentSystemBrush}" />
+                    <Setter Property="BorderBrush" Value="#FFFFFF" />
+                    <Setter Property="BorderThickness" Value="1" />
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="{x:Type ListBox}">
+            <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushSoft}" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="30" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Padding="10"
+                Margin="0,0,0,8"
+                Background="{DynamicResource PanelBrush}"
+                BorderBrush="{DynamicResource BorderBrushSoft}"
+                BorderThickness="1"
+                MouseLeftButtonDown="Header_MouseLeftButtonDown">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="ED" FontSize="23" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
+                    <TextBlock Text="PLOTTER" FontSize="23" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" Margin="0,0,12,0" />
+                    <TextBlock Text="Commander:" Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,4,0" />
+                    <TextBlock x:Name="CommanderText" Text="Unknown" Margin="0,0,16,0" />
+                    <TextBlock Text="System:" Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,4,0" />
+                    <TextBlock x:Name="CurrentSystemText" Text="Unknown" FontWeight="SemiBold">
+                        <TextBlock.ContextMenu>
+                            <ContextMenu><MenuItem Header="Copy system name" Click="CopyDisplayedSystemName_Click" /></ContextMenu>
+                        </TextBlock.ContextMenu>
+                    </TextBlock>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8,0,0">
+                    <TextBlock Text="Active:" Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,4,0" />
+                    <TextBlock x:Name="ActiveRouteText" Text="None" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" Margin="0,0,16,0" />
+                    <TextBlock Text="Next:" Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,4,0" />
+                    <TextBlock x:Name="ActiveNextText" Text="None" MinWidth="220" MaxWidth="300" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="VisitedText" Text="Visited loaded: 0" Foreground="{DynamicResource MutedTextBrush}" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Grid.RowSpan="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal"
+                                VerticalAlignment="Center"
+                                Margin="0,0,12,0"
+                                AutomationProperties.LiveSetting="Polite">
+                        <Ellipse x:Name="JournalFreshnessDot"
+                                 Width="8"
+                                 Height="8"
+                                 Fill="{DynamicResource MutedTextBrush}"
+                                 Margin="0,0,6,0" />
+                        <TextBlock x:Name="JournalFreshnessText"
+                                   Text="JOURNAL · WAITING"
+                                   Foreground="{DynamicResource MutedTextBrush}"
+                                   FontSize="12"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                    <CheckBox x:Name="AutoCopyCheckBox" Content="Auto-copy" IsChecked="True" ToolTip="Copy the next target automatically after an arrival is counted." />
+                    <Button x:Name="CopyActiveButton" Content="Copy Next" Click="CopyActiveButton_Click" ToolTip="Copy the active survey or route target." />
+                    <Button Content="&#x2014;" Width="32" Padding="0" ToolTip="Minimize EDPlotter" AutomationProperties.Name="Minimize EDPlotter" Click="MinimizeWindowButton_Click" />
+                    <Button Content="&#x25A1;" Width="32" Padding="0" ToolTip="Maximize or restore EDPlotter" AutomationProperties.Name="Maximize or restore EDPlotter" Click="MaximizeWindowButton_Click" />
+                    <Button Content="&#x00D7;" Width="32" Padding="0" ToolTip="Close EDPlotter" AutomationProperties.Name="Close EDPlotter" Click="CloseWindowButton_Click" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1"
+                Padding="8,6"
+                Margin="0,0,0,6"
+                Background="{DynamicResource PanelBrush}"
+                BorderBrush="{DynamicResource BorderBrushSoft}"
+                BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="ExobiologyProfitText"
+                           Text="EXO-BIO PROFIT  ·  —"
+                           Foreground="{DynamicResource AccentBrush}"
+                           FontWeight="SemiBold"
+                           ToolTip="Current unsold exobiology scan value" />
+                <TextBlock x:Name="CurrentTemperatureText"
+                           Grid.Column="1"
+                           Text="TEMP  ·  K —  ·  C —  ·  F —"
+                           Foreground="{DynamicResource TextBrush}"
+                           FontWeight="SemiBold"
+                           TextAlignment="Right"
+                           ToolTip="Current body's surface temperature, converted from journal Kelvin data" />
+            </Grid>
+        </Border>
+
+        <TabControl x:Name="MainTabs" Grid.Row="2" SelectionChanged="MainTabs_SelectionChanged">
+            <TabItem Header="Boxel Survey">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <GroupBox Header="Generate">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="86" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="86" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <Label Grid.Row="0" Grid.Column="0" Content="Boxel prefix" />
+                            <TextBox x:Name="BoxelPrefixTextBox" Grid.Row="0" Grid.Column="1" ToolTip="Example: Phrooe Byoe KX-A d1-" TextChanged="SystemLookupTextBox_TextChanged" LostFocus="SystemLookupTextBox_LostFocus" />
+                            <Label Grid.Row="0" Grid.Column="2" Content="Start" />
+                            <TextBox x:Name="BoxelStartTextBox" Grid.Row="0" Grid.Column="3" Text="0" TextChanged="BoxelStartTextBox_TextChanged" />
+                            <Label Grid.Row="0" Grid.Column="4" Content="Max count" />
+                            <TextBox x:Name="BoxelCountTextBox" Grid.Row="0" Grid.Column="5" Text="256" ToolTip="Maximum 256 targets per boxel search." />
+                            <Button Grid.Row="0" Grid.Column="6" Content="Generate" Click="GenerateBoxelButton_Click" />
+                            <Button Grid.Row="0" Grid.Column="7" Content="Add D" Click="AddDBoxelButton_Click" ToolTip="Add the D boxel suffix and generate its system search." />
+                            <Button Grid.Row="0" Grid.Column="8" Content="Next Sector" Click="NextBoxelSectorButton_Click" ToolTip="Advance the **-* sector code before the mass code and generate its search." />
+
+                            <CheckBox x:Name="BoxelSkipVisitedCheckBox" Grid.Row="1" Grid.Column="1" Content="Skip systems found in journals" IsChecked="True" />
+                            <Button Grid.Row="1" Grid.Column="3" Content="Open" Click="OpenSurveyButton_Click" />
+                            <Button Grid.Row="1" Grid.Column="4" Content="Save" Click="SaveSurveyButton_Click" />
+                            <Button Grid.Row="1" Grid.Column="5" Content="Use Current" Click="UseCurrentBoxelButton_Click" />
+                            <TextBlock x:Name="BoxelSummaryText" Grid.Row="1" Grid.Column="6" Grid.ColumnSpan="2" Text="No survey loaded" Foreground="{DynamicResource MutedTextBrush}" />
+                            <Button Grid.Row="1" Grid.Column="8" Content="Export XLSX" Click="ExportBoxelXlsxButton_Click" ToolTip="Export this boxel system list to an Excel workbook." />
+                            <CheckBox x:Name="BoxelSkipEdsmCheckBox" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Content="Skip systems already in EDSM" IsChecked="True" />
+                            <TextBlock x:Name="BoxelLookupText" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="8" Text="Spansh check: waiting for a boxel system or prefix" Foreground="{DynamicResource MutedTextBrush}" Margin="4,2,0,0" />
+                        </Grid>
+                    </GroupBox>
+
+                    <Border Grid.Row="1"
+                            Padding="8"
+                            Margin="0,0,0,8"
+                            Background="{DynamicResource PanelBrush}"
+                            BorderBrush="{DynamicResource BorderBrushSoft}"
+                            BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Next target:" Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,4,0" />
+                                <TextBlock x:Name="BoxelNextText" Text="None" MaxWidth="320" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                <Button Content="Start" Style="{StaticResource PrimaryButtonStyle}" Click="FollowBoxelButton_Click" ToolTip="Make this survey active and copy its next target." />
+                                <Button Content="Copy Next" Click="CopyBoxelButton_Click" ToolTip="Copy this survey's next target." />
+                                <Button Content="Back" Click="PreviousBoxelButton_Click" ToolTip="Move back one target and mark it not done." />
+                                <Button Content="Mark Done" Click="NextBoxelButton_Click" ToolTip="Mark the current target done and copy the next one." />
+                                <Button Content="Use Row" Click="SetSelectedBoxelButton_Click" ToolTip="Use the selected row as the next target." />
+                                <Button Content="Clear" Click="ClearBoxelSurveyButton_Click" ToolTip="Clear the Boxel survey system list." />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <DataGrid x:Name="BoxelGrid"
+                              Grid.Row="2"
+                              ItemsSource="{Binding BoxelTargets}"
+                              CanUserSortColumns="False"
+                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                              SelectionChanged="BoxelGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="#" Binding="{Binding Number}" Width="48" IsReadOnly="True" />
+                            <DataGridCheckBoxColumn Header="Done" Binding="{Binding Completed}" Width="64" />
+                            <DataGridTextColumn Header="System" Binding="{Binding System}" Width="3*" MinWidth="180" IsReadOnly="True" />
+                            <DataGridTextColumn Header="Note" Binding="{Binding Note}" Width="2*" MinWidth="160" IsReadOnly="True" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Neutron Router">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <GroupBox Header="Spansh Route">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="108" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <Label Grid.Row="0" Grid.Column="0" Content="From" />
+                            <TextBox x:Name="NeutronSourceTextBox" Grid.Row="0" Grid.Column="1" TextChanged="SystemLookupTextBox_TextChanged" LostFocus="SystemLookupTextBox_LostFocus" />
+                            <Label Grid.Row="0" Grid.Column="2" Content="Range" />
+                            <TextBox x:Name="JumpRangeTextBox" Grid.Row="0" Grid.Column="3" Text="70" />
+                            <Label Grid.Row="0" Grid.Column="4" Content="Efficiency" />
+                            <TextBox x:Name="EfficiencyTextBox" Grid.Row="0" Grid.Column="5" Text="60" />
+                            <Button Grid.Row="0" Grid.Column="6" Content="Use Current" Click="UseCurrentNeutronButton_Click" />
+
+                            <Label Grid.Row="1" Grid.Column="0" Content="To" />
+                            <TextBox x:Name="NeutronDestinationTextBox" Grid.Row="1" Grid.Column="1" TextChanged="SystemLookupTextBox_TextChanged" LostFocus="SystemLookupTextBox_LostFocus" />
+                            <ComboBox x:Name="NeutronModeComboBox" Grid.Row="1" Grid.Column="3" Grid.ColumnSpan="2" SelectedIndex="0">
+                                <ComboBoxItem Content="Standard neutron x4" Tag="Standard" />
+                                <ComboBoxItem Content="Caspian overcharge x6" Tag="Caspian" />
+                            </ComboBox>
+                            <Button Grid.Row="1" Grid.Column="5" Content="Plot Route" Click="PlotNeutronButton_Click" />
+                            <StackPanel Grid.Row="1" Grid.Column="6" Orientation="Horizontal">
+                                <Button Content="Open" Click="OpenRouteButton_Click" />
+                                <Button Content="Save" Click="SaveRouteButton_Click" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="6" Orientation="Horizontal" Margin="4,2,0,0">
+                                <TextBlock x:Name="NeutronSourceLookupText" Text="From: waiting for current system" Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,18,0" />
+                                <TextBlock x:Name="NeutronDestinationLookupText" Text="To: waiting for a destination" Foreground="{DynamicResource MutedTextBrush}" />
+                            </StackPanel>
+                        </Grid>
+                    </GroupBox>
+
+                    <Border Grid.Row="1"
+                            Padding="8"
+                            Margin="0,0,0,8"
+                            Background="{DynamicResource PanelBrush}"
+                            BorderBrush="{DynamicResource BorderBrushSoft}"
+                            BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock x:Name="NeutronSummaryText" Text="No route loaded" Foreground="{DynamicResource MutedTextBrush}" />
+                                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                    <TextBlock Text="Next target:" Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,4,0" />
+                                    <TextBlock x:Name="NeutronNextText" Text="None" MaxWidth="320" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Content="Start" Style="{StaticResource PrimaryButtonStyle}" Click="FollowNeutronButton_Click" ToolTip="Make this route active and copy its next target." />
+                                <Button Content="Copy Next" Click="CopyNeutronButton_Click" ToolTip="Copy this route's next target." />
+                                <Button Content="Back" Click="PreviousNeutronButton_Click" ToolTip="Move back one target and mark it not done." />
+                                <Button Content="Mark Done" Click="NextNeutronButton_Click" ToolTip="Mark the current target done and copy the next one." />
+                                <Button Content="Use Row" Click="SetSelectedNeutronButton_Click" ToolTip="Use the selected row as the next target." />
+                                <Button Content="Clear" Click="ClearNeutronRouteButton_Click" ToolTip="Clear the neutron route system list." />
+                                <Button Content="Export XLSX" Click="ExportNeutronXlsxButton_Click" ToolTip="Export this route list to an Excel workbook." />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <DataGrid x:Name="NeutronGrid"
+                              Grid.Row="2"
+                              ItemsSource="{Binding NeutronTargets}"
+                              SelectionChanged="NeutronGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="#" Binding="{Binding Number}" Width="48" IsReadOnly="True" />
+                            <DataGridCheckBoxColumn Header="Done" Binding="{Binding Completed}" Width="64" />
+                            <DataGridTextColumn Header="System" Binding="{Binding System}" Width="*" IsReadOnly="True" />
+                            <DataGridTextColumn Header="Dist" Binding="{Binding DistanceJumped, StringFormat=N1}" Width="70" IsReadOnly="True" />
+                            <DataGridTextColumn Header="Left" Binding="{Binding DistanceLeft, StringFormat=N1}" Width="70" IsReadOnly="True" />
+                            <DataGridTextColumn Header="Jumps" Binding="{Binding EstimatedJumps}" Width="70" IsReadOnly="True" />
+                            <DataGridTextColumn Header="Note" Binding="{Binding Note}" Width="92" IsReadOnly="True" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Trade Plotter">
+                <local:TradePlotterTab x:Name="TradePlotterTab" />
+            </TabItem>
+
+            <TabItem Header="Fleet Carrier">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <GroupBox Header="Fleet Carrier Route">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="3*" MinWidth="430" />
+                                <ColumnDefinition Width="2*" MinWidth="320" />
+                            </Grid.ColumnDefinitions>
+
+                            <Grid Grid.Column="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <Label Grid.Row="0" Grid.Column="0" Content="From" />
+                                <TextBox x:Name="CarrierSourceTextBox"
+                                         Grid.Row="0"
+                                         Grid.Column="1"
+                                         TextChanged="SystemLookupTextBox_TextChanged"
+                                         LostFocus="SystemLookupTextBox_LostFocus"
+                                         ToolTip="Fleet carrier route source. Use Current fills this from the carrier journal location when available." />
+                                <StackPanel Grid.Row="0" Grid.Column="2" Orientation="Horizontal">
+                                    <Button Content="Use Current" Click="UseCurrentCarrierSourceButton_Click" />
+                                    <Button x:Name="PlotCarrierRouteButton" Content="Plot Route" Style="{StaticResource PrimaryButtonStyle}" Click="PlotCarrierRouteButton_Click" />
+                                </StackPanel>
+
+                                <Label Grid.Row="1" Grid.Column="0" Content="To" />
+                                <TextBox x:Name="CarrierDestinationTextBox"
+                                         Grid.Row="1"
+                                         Grid.Column="1"
+                                         TextChanged="SystemLookupTextBox_TextChanged"
+                                         LostFocus="SystemLookupTextBox_LostFocus"
+                                         ToolTip="Final fleet carrier destination system for Spansh plotting." />
+                                <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal">
+                                    <Button Content="Open" Click="OpenCarrierRouteButton_Click" />
+                                    <Button Content="Save" Click="SaveCarrierRouteButton_Click" />
+                                </StackPanel>
+
+                                <Grid Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="8,1,4,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Name="CarrierSourceLookupText"
+                                               Grid.Column="0"
+                                               Text="From: waiting for a source"
+                                               Foreground="{DynamicResource MutedTextBrush}"
+                                               Margin="0,0,12,0"
+                                               TextTrimming="CharacterEllipsis"
+                                               ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                                    <TextBlock x:Name="CarrierDestinationLookupText"
+                                               Grid.Column="1"
+                                               Text="To: waiting for a destination"
+                                               Foreground="{DynamicResource MutedTextBrush}"
+                                               TextTrimming="CharacterEllipsis"
+                                               ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                                </Grid>
+                                <Border Grid.Row="3"
+                                        Grid.Column="1"
+                                        Grid.ColumnSpan="2"
+                                        Margin="8,3,8,3"
+                                        Padding="8,5"
+                                        Background="{DynamicResource PanelBrush}"
+                                        BorderBrush="{DynamicResource BorderBrushSoft}"
+                                        BorderThickness="1">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="*" />
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Text="CARRIER JUMP &amp; COOLDOWN TIMERS"
+                                                   Foreground="{DynamicResource MutedTextBrush}"
+                                                   FontSize="10"
+                                                   FontWeight="SemiBold"
+                                                   Margin="2,0,2,4" />
+                                        <ItemsControl x:Name="CarrierCountdownItemsControl"
+                                                      Grid.Row="1"
+                                                      ItemsSource="{Binding CarrierChoices}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Margin="2,2,2,4">
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                        </Grid.RowDefinitions>
+                                                        <TextBlock Text="{Binding DisplayName}"
+                                                                   TextTrimming="CharacterEllipsis"
+                                                                   VerticalAlignment="Center"
+                                                                   ToolTip="{Binding DisplayName}"
+                                                                   FontWeight="SemiBold" />
+                                                        <Grid Grid.Row="1" Margin="0,1,0,0">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="Auto" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <TextBlock Text="JUMP" Foreground="{DynamicResource MutedTextBrush}" FontSize="10" VerticalAlignment="Center" />
+                                                            <TextBlock Grid.Column="1"
+                                                                       Text="{Binding JumpCountdownText}"
+                                                                       FontFamily="Consolas"
+                                                                       FontWeight="SemiBold"
+                                                                       Foreground="{DynamicResource AccentBrush}"
+                                                                       Margin="5,0,16,0"
+                                                                       VerticalAlignment="Center" />
+                                                            <TextBlock Grid.Column="2" Text="COOLDOWN" Foreground="{DynamicResource MutedTextBrush}" FontSize="10" VerticalAlignment="Center" />
+                                                            <TextBlock Grid.Column="3"
+                                                                       Text="{Binding CooldownCountdownText}"
+                                                                       FontFamily="Consolas"
+                                                                       FontWeight="SemiBold"
+                                                                       Foreground="{DynamicResource AccentBrush}"
+                                                                       Margin="5,0,2,0"
+                                                                       VerticalAlignment="Center" />
+                                                        </Grid>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+
+                            <Border Grid.Column="1"
+                                    Margin="12,3,3,3"
+                                    Padding="8,5"
+                                    Background="{DynamicResource PanelBrush}"
+                                    BorderBrush="{DynamicResource BorderBrushSoft}"
+                                    BorderThickness="1">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <ComboBox x:Name="CarrierSelector"
+                                              Grid.Row="0"
+                                              ItemsSource="{Binding CarrierChoices}"
+                                              FontSize="13"
+                                              FontWeight="SemiBold"
+                                              SelectionChanged="CarrierSelector_SelectionChanged"
+                                              ToolTip="Choose which journal-discovered carrier EDPlotter is controlling.">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding DisplayName}"
+                                                           Foreground="{DynamicResource InputTextBrush}"
+                                                           FontSize="14"
+                                                           FontWeight="SemiBold" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+
+                                    <Grid Grid.Row="1" Margin="4,2,4,1">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="0,1,8,1">
+                                            <TextBlock Text="NAME" Foreground="{DynamicResource MutedTextBrush}" FontSize="10" Margin="0,0,4,0" />
+                                            <TextBlock x:Name="CarrierNameText" Text="Unknown" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="0,1,8,1">
+                                            <TextBlock Text="CALLSIGN" Foreground="{DynamicResource MutedTextBrush}" FontSize="10" Margin="0,0,4,0" />
+                                            <TextBlock x:Name="CarrierCallsignText" Text="Unknown" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="0" Grid.Column="2" Orientation="Horizontal" Margin="0,1,0,1">
+                                            <TextBlock Text="SYSTEM" Foreground="{DynamicResource MutedTextBrush}" FontSize="10" Margin="0,0,4,0" />
+                                            <TextBlock x:Name="CarrierSystemText" Text="Unknown" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="0,1,8,1">
+                                            <TextBlock Text="FUEL" Foreground="{DynamicResource MutedTextBrush}" FontSize="10" Margin="0,0,4,0" />
+                                            <TextBlock x:Name="CarrierFuelText" Text="Unknown" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="0,1,8,1">
+                                            <TextBlock Text="RANGE" Foreground="{DynamicResource MutedTextBrush}" FontSize="10" Margin="0,0,4,0" />
+                                            <TextBlock x:Name="CarrierRangeText" Text="Unknown" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal" Margin="0,1,0,1">
+                                            <TextBlock Text="CARGO" Foreground="{DynamicResource MutedTextBrush}" FontSize="10" Margin="0,0,4,0" />
+                                            <TextBlock x:Name="CarrierCargoText" Text="Unknown" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" Margin="0,1,8,1">
+                                            <TextBlock Text="BALANCE" Foreground="{DynamicResource MutedTextBrush}" FontSize="10" Margin="0,0,4,0" />
+                                            <TextBlock x:Name="CarrierBalanceText" Text="Unknown" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="0,1,8,1">
+                                            <TextBlock Text="ID" Foreground="{DynamicResource MutedTextBrush}" FontSize="10" Margin="0,0,4,0" />
+                                            <TextBlock x:Name="CarrierIdText" Text="Unknown" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="2" Grid.Column="2" Orientation="Horizontal" Margin="0,1,0,1">
+                                            <TextBlock Text="DOCKING" Foreground="{DynamicResource MutedTextBrush}" FontSize="10" Margin="0,0,4,0" />
+                                            <TextBlock x:Name="CarrierDockingText" Text="Unknown" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Grid Grid.Row="2" Margin="4,3,4,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Next jump:" Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,5,0" />
+                                        <TextBlock x:Name="CarrierNextJumpText" Grid.Column="1" Text="None" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                                    </Grid>
+
+                                    <Grid Grid.Row="3" Margin="4,1,4,2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Cooldown:" Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,5,0" />
+                                        <TextBlock x:Name="CarrierCooldownText"
+                                                   Grid.Column="1"
+                                                   Text="Ready"
+                                                   Foreground="{DynamicResource AccentBrush}"
+                                                   FontFamily="Consolas"
+                                                   FontSize="15"
+                                                   FontWeight="SemiBold" />
+                                    </Grid>
+
+                                    <WrapPanel Grid.Row="4" HorizontalAlignment="Left">
+                                        <Button Content="Copy Discord Brief" Padding="6,3" Margin="2" FontSize="12" Click="CopyCarrierBriefButton_Click" ToolTip="Copy a Discord-formatted carrier brief with UTC jump time." />
+                                    </WrapPanel>
+
+                                    <Grid Grid.Row="5">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <WrapPanel HorizontalAlignment="Left">
+                                            <Button Content="Cargo Manifest" Padding="6,3" Margin="2" FontSize="12" Click="OpenCarrierManifestWindow_Click" />
+                                            <Button Content="Jump Log" Padding="6,3" Margin="2" FontSize="12" Click="OpenCarrierJumpLogWindow_Click" />
+                                        </WrapPanel>
+                                        <TextBlock x:Name="CarrierManifestSummaryText"
+                                                   Grid.Row="1"
+                                                   Margin="4,2,4,0"
+                                                   Foreground="{DynamicResource MutedTextBrush}"
+                                                   Text="No journal-tracked cargo or trade orders"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
+                                                   FontSize="12" />
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </GroupBox>
+
+                    <Border Grid.Row="1"
+                            Padding="8"
+                            Margin="0,0,0,8"
+                            Background="{DynamicResource PanelBrush}"
+                            BorderBrush="{DynamicResource BorderBrushSoft}"
+                            BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock x:Name="CarrierSummaryText" Text="No carrier course loaded" Foreground="{DynamicResource MutedTextBrush}" TextTrimming="CharacterEllipsis" />
+                                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                    <TextBlock Text="Next target:" Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,4,0" />
+                                    <TextBlock x:Name="CarrierNextText" Text="None" MaxWidth="320" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Content="Start" Style="{StaticResource PrimaryButtonStyle}" Click="FollowCarrierButton_Click" ToolTip="Make this carrier route active and copy its next target." />
+                                <Button Content="Copy Next" Click="CopyCarrierButton_Click" ToolTip="Copy this route's next carrier target." />
+                                <Button Content="Clear" Click="ClearCarrierCourseButton_Click" ToolTip="Clear the fleet carrier route." />
+                                <Button Content="Export XLSX" Click="ExportCarrierXlsxButton_Click" ToolTip="Export this carrier course to an Excel workbook." />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <DataGrid x:Name="CarrierGrid"
+                              Grid.Row="2"
+                              ItemsSource="{Binding CarrierTargets}"
+                              SelectionChanged="CarrierGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="#" Binding="{Binding Number}" Width="48" IsReadOnly="True" />
+                            <DataGridCheckBoxColumn Header="Done" Binding="{Binding Completed}" Width="64" />
+                            <DataGridTextColumn Header="System" Binding="{Binding System}" Width="*" IsReadOnly="True" />
+                            <DataGridTextColumn Header="Dist" Binding="{Binding DistanceJumped, StringFormat=N1}" Width="70" IsReadOnly="True" />
+                            <DataGridTextColumn Header="Left" Binding="{Binding DistanceLeft, StringFormat=N1}" Width="70" IsReadOnly="True" />
+                            <DataGridTextColumn Header="Fuel" Binding="{Binding FuelRemaining, StringFormat=N0}" Width="64" IsReadOnly="True" />
+                            <DataGridTextColumn Header="Used" Binding="{Binding FuelUsed, StringFormat=N0}" Width="64" IsReadOnly="True" />
+                            <DataGridTextColumn Header="Note" Binding="{Binding Note}" Width="160" IsReadOnly="True" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem x:Name="MiningTab" Header="Mining" Visibility="Collapsed">
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                    <Grid Margin="16">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Margin="0,0,0,14">
+                            <TextBlock Text="MINING STATUS"
+                                       Foreground="{DynamicResource AccentBrush}"
+                                       FontSize="22"
+                                       FontWeight="SemiBold" />
+                            <TextBlock Text="Live hold capacity, cargo manifest, limpet inventory, and Rhino surface-mining sessions"
+                                       Foreground="{DynamicResource MutedTextBrush}"
+                                       Margin="0,3,0,0" />
+                        </StackPanel>
+
+                        <Border Grid.Row="1"
+                                Padding="14"
+                                Margin="0,0,0,14"
+                                Background="{DynamicResource PanelAltBrush}"
+                                BorderBrush="{DynamicResource AccentBrush}"
+                                BorderThickness="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="1.1*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="SURFACE TARGET"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource AccentBrush}" />
+                                    <TextBlock x:Name="MiningTargetTitleText"
+                                               Text="No target selected in EDSCAN"
+                                               FontSize="18"
+                                               FontWeight="SemiBold"
+                                               Margin="0,4,0,0" />
+                                    <TextBlock x:Name="MiningTargetDetailsText"
+                                               Text="Select a ⛏ body in EDSCAN and choose Use for Mining."
+                                               Foreground="{DynamicResource MutedTextBrush}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,3,0,0" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1"
+                                            HorizontalAlignment="Right">
+                                    <Button Content="Refresh Target"
+                                            ToolTip="Load the most recently selected EDSCAN mining body"
+                                            Click="RefreshMiningTargetButton_Click" />
+                                    <TextBlock x:Name="MiningTargetStatusText"
+                                               Text="Waiting for EDSCAN"
+                                               Foreground="{DynamicResource MutedTextBrush}"
+                                               FontSize="12"
+                                               HorizontalAlignment="Right"
+                                               Margin="4,3,4,0" />
+                                </StackPanel>
+                                <StackPanel Grid.Row="2"
+                                            Grid.ColumnSpan="2"
+                                            Orientation="Horizontal"
+                                            Margin="0,10,0,0">
+                                    <CheckBox x:Name="MiningDssCheckBox" Content="DSS mapped" ToolTip="Confirm the selected body has been mapped." />
+                                    <CheckBox x:Name="MiningLandCheckBox" Content="Landed near site" ToolTip="Confirm you are close enough to drive the Rhino to the mining area." />
+                                    <CheckBox x:Name="MiningRhinoCheckBox" Content="Rhino deployed" ToolTip="Confirm the Rhino is deployed from its compatible vehicle bay." />
+                                    <CheckBox x:Name="MiningRigsCheckBox" Content="Rigs active" ToolTip="Confirm at least one mining rig is deployed on a valid deposit." />
+                                    <CheckBox x:Name="MiningUnloadCheckBox" Content="Cargo transferred" ToolTip="Confirm refined cargo has been moved back to the ship." />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Grid Grid.Row="2" Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0"
+                                Margin="0,0,8,0"
+                                Padding="18"
+                                Background="{DynamicResource PanelBrush}"
+                                BorderBrush="{DynamicResource BorderBrushSoft}"
+                                BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="TOTAL HOLD"
+                                           Foreground="{DynamicResource MutedTextBrush}"
+                                           FontSize="12"
+                                           FontWeight="SemiBold" />
+                                <TextBlock x:Name="MiningHoldAmountText"
+                                           Text="-- / -- T"
+                                           FontFamily="Consolas"
+                                           FontSize="25"
+                                           FontWeight="Bold"
+                                           Margin="0,7,0,0"
+                                           AutomationProperties.LiveSetting="Polite" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1"
+                                Margin="4,0"
+                                Padding="18"
+                                Background="{DynamicResource PanelBrush}"
+                                BorderBrush="{DynamicResource BorderBrushSoft}"
+                                BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="AVAILABLE"
+                                           Foreground="{DynamicResource MutedTextBrush}"
+                                           FontSize="12"
+                                           FontWeight="SemiBold" />
+                                <TextBlock x:Name="MiningHoldFreeText"
+                                           Text="-- T FREE"
+                                           FontFamily="Consolas"
+                                           FontSize="27"
+                                           FontWeight="Bold"
+                                           Margin="0,7,0,0"
+                                           AutomationProperties.LiveSetting="Polite" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2"
+                                Margin="4,0"
+                                Padding="18"
+                                Background="{DynamicResource PanelBrush}"
+                                BorderBrush="{DynamicResource BorderBrushSoft}"
+                                BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="CARGO"
+                                           Foreground="{DynamicResource MutedTextBrush}"
+                                           FontSize="12"
+                                           FontWeight="SemiBold" />
+                                <TextBlock x:Name="MiningCargoCountText"
+                                           Text="-- T"
+                                           FontFamily="Consolas"
+                                           FontSize="27"
+                                           FontWeight="Bold"
+                                           Margin="0,7,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="3"
+                                Margin="8,0,0,0"
+                                Padding="18"
+                                Background="{DynamicResource PanelBrush}"
+                                BorderBrush="{DynamicResource BorderBrushSoft}"
+                                BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="LIMPETS"
+                                           Foreground="{DynamicResource MutedTextBrush}"
+                                           FontSize="12"
+                                           FontWeight="SemiBold" />
+                                <TextBlock x:Name="MiningLimpetCountText"
+                                           Text="--"
+                                           Foreground="{DynamicResource AccentBrush}"
+                                           FontFamily="Consolas"
+                                           FontSize="27"
+                                           FontWeight="Bold"
+                                           Margin="0,7,0,0"
+                                           AutomationProperties.LiveSetting="Polite" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                        <Border x:Name="MiningHoldStatusBox"
+                            Grid.Row="3"
+                            MinHeight="110"
+                            Padding="20"
+                            Background="{DynamicResource PanelAltBrush}"
+                            BorderBrush="#80FFFFFF"
+                            BorderThickness="2">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock x:Name="MiningHoldPercentText"
+                                       Text="WAITING FOR CARGO DATA"
+                                       Foreground="{DynamicResource TextBrush}"
+                                       FontFamily="Consolas"
+                                       FontSize="30"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Center"
+                                       TextAlignment="Center"
+                                       AutomationProperties.LiveSetting="Polite" />
+                            <ProgressBar x:Name="MiningHoldGauge"
+                                         Grid.Row="1"
+                                         Height="18"
+                                         Margin="0,14,0,0"
+                                         Minimum="0"
+                                         Maximum="100"
+                                         Value="0"
+                                         Foreground="{DynamicResource TextBrush}"
+                                         Background="{DynamicResource WindowBrush}"
+                                         BorderBrush="{DynamicResource BorderBrushSoft}" />
+                        </Grid>
+                    </Border>
+
+                        <Border Grid.Row="4"
+                                Margin="0,14,0,0"
+                                Padding="12"
+                                Background="{DynamicResource PanelAltBrush}"
+                                BorderBrush="{DynamicResource BorderBrushSoft}"
+                                BorderThickness="1">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.1*" />
+                                    <ColumnDefinition Width="1*" />
+                                    <ColumnDefinition Width="1.3*" />
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.ColumnSpan="5"
+                                           Text="SURFACE FIELD NOTES"
+                                           FontSize="13"
+                                           FontWeight="SemiBold" />
+                                <TextBox x:Name="MiningSiteTextBox" Grid.Row="1" Grid.Column="0" ToolTip="Location label, for example Mining Location 3" />
+                                <TextBox x:Name="MiningCommodityTextBox" Grid.Row="1" Grid.Column="1" ToolTip="Observed commodity or resource" />
+                                <TextBox x:Name="MiningCoordinatesTextBox" Grid.Row="1" Grid.Column="2" ToolTip="Optional latitude / longitude" />
+                                <TextBox x:Name="MiningNoteTextBox" Grid.Row="1" Grid.Column="3" ToolTip="Terrain, density, rig, or revisit notes" />
+                                <Button Grid.Row="1" Grid.Column="4" Content="Save Note" Click="SaveMiningNoteButton_Click" />
+                                <DataGrid Grid.Row="2"
+                                          Grid.ColumnSpan="5"
+                                          Margin="4,7,4,0"
+                                          Height="104"
+                                          ItemsSource="{Binding MiningSiteNotes}"
+                                          IsReadOnly="True">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Site" Binding="{Binding SiteLabel}" Width="1.1*" IsReadOnly="True" />
+                                        <DataGridTextColumn Header="Commodity" Binding="{Binding Commodity}" Width="1*" IsReadOnly="True" />
+                                        <DataGridTextColumn Header="Coordinates" Binding="{Binding Coordinates}" Width="1.3*" IsReadOnly="True" />
+                                        <DataGridTextColumn Header="Notes" Binding="{Binding Detail}" Width="2*" IsReadOnly="True" />
+                                        <DataGridTextColumn Header="Recorded" Binding="{Binding RecordedUtc, StringFormat=g}" Width="132" IsReadOnly="True" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Grid>
+                        </Border>
+
+                        <Grid Grid.Row="5" Margin="0,14,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0"
+                                Padding="12,9"
+                                Background="{DynamicResource PanelAltBrush}"
+                                BorderBrush="{DynamicResource BorderBrushSoft}"
+                                BorderThickness="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="HOLD CONTENTS"
+                                           FontSize="13"
+                                           FontWeight="SemiBold" />
+                                <TextBlock x:Name="MiningInventorySummaryText"
+                                           Grid.Column="1"
+                                           Text="Waiting for the live cargo manifest"
+                                           Foreground="{DynamicResource MutedTextBrush}"
+                                           HorizontalAlignment="Right"
+                                           TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                        </Border>
+
+                        <DataGrid Grid.Row="1"
+                                  ItemsSource="{Binding MiningCargoItems}"
+                                  IsReadOnly="True"
+                                  MinHeight="130"
+                                  BorderThickness="1,0,1,1">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Commodity" Binding="{Binding Commodity}" Width="*" IsReadOnly="True" />
+                                <DataGridTextColumn Header="Quantity" Binding="{Binding Count, StringFormat=N0}" Width="100" IsReadOnly="True" />
+                                <DataGridTextColumn Header="Type" Binding="{Binding Category}" Width="110" IsReadOnly="True" />
+                                <DataGridTextColumn Header="Status" Binding="{Binding Legality}" Width="100" IsReadOnly="True" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+
+                        <StackPanel Grid.Row="6" Margin="0,10,0,0">
+                            <Grid HorizontalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Button Grid.Column="0" x:Name="MiningSessionButton" Content="Start Session" Click="MiningSessionButton_Click" />
+                                <Button Grid.Column="1" Content="Reset Session" Click="ResetMiningSessionButton_Click" />
+                                <TextBlock Grid.Column="2" Text="TIME" Foreground="{DynamicResource MutedTextBrush}" FontSize="12" Margin="16,0,4,0" />
+                                <TextBlock Grid.Column="3" x:Name="MiningSessionTimeText" Text="--:--:--" FontFamily="Consolas" FontWeight="SemiBold" />
+                                <TextBlock Grid.Column="4" x:Name="MiningSessionHaulText" Text="No active session" Foreground="{DynamicResource AccentBrush}" FontFamily="Consolas" FontWeight="SemiBold" Margin="16,0,0,0" />
+                            </Grid>
+                            <TextBlock x:Name="MiningDataStatusText"
+                                       Text="Waiting for Elite Dangerous Cargo.json"
+                                       Foreground="{DynamicResource MutedTextBrush}"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,5,0,0" />
+                            <TextBlock Text="Green below 50%  •  Yellow from 50–79%  •  Red at 80% and above"
+                                       Foreground="{DynamicResource MutedTextBrush}"
+                                       FontSize="12"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,5,0,0" />
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Automation">
+                <Grid Margin="8">
+                    <StackPanel>
+                        <GroupBox Header="Jump automation">
+                            <StackPanel>
+                                <TextBlock Text="After each new FSD jump, EDPlotter can trigger Elite Dangerous controls automatically." TextWrapping="Wrap" Margin="4,2,4,10" />
+                                <CheckBox x:Name="AutoHonkCheckBox" Content="Auto Honk — hold the honk key after arrival" Checked="AutoJumpCheckBox_Changed" Unchecked="AutoJumpCheckBox_Changed" />
+                                <CheckBox x:Name="AutoMapCheckBox" Content="Auto Map — press the map key after honking" Checked="AutoJumpCheckBox_Changed" Unchecked="AutoJumpCheckBox_Changed" />
+                                <StackPanel Orientation="Horizontal" Margin="4,8,4,2" VerticalAlignment="Center">
+                                    <TextBlock Text="Honk key" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                    <TextBox x:Name="AutoHonkKeyTextBox" Width="70" IsReadOnly="True" Text="C" PreviewKeyDown="AutoKeyTextBox_PreviewKeyDown" ToolTip="Click here and press the key used to honk." />
+                                    <TextBlock Text="Map key" VerticalAlignment="Center" Margin="16,0,6,0" />
+                                    <TextBox x:Name="AutoMapKeyTextBox" Width="70" IsReadOnly="True" Text="M" PreviewKeyDown="AutoKeyTextBox_PreviewKeyDown" ToolTip="Click here and press the key used to open the galaxy map." />
+                                    <TextBlock Text="Click a field and press a single key." Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center" Margin="12,0,0,0" />
+                                </StackPanel>
+                                <TextBlock Text="Automation waits 4 seconds after arrival, holds the honk key for 6.5 seconds when enabled, then presses the map key when enabled. Elite Dangerous must be running and accept those keys." TextWrapping="Wrap" Foreground="{DynamicResource MutedTextBrush}" Margin="4,10,4,4" />
+                            </StackPanel>
+                        </GroupBox>
+                        <Border Padding="10" Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource BorderBrushSoft}" BorderThickness="1">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Status:" Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,8,0" />
+                                <TextBlock x:Name="AutoJumpStatusText" Text="Ready. Waiting for a new jump." />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Screenshot Converter">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <GroupBox Header="Folders and Name Format">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <Label Grid.Row="0" Grid.Column="0" Content="Journal" />
+                            <TextBox x:Name="JournalFolderTextBox" Grid.Row="0" Grid.Column="1" />
+                            <Button Grid.Row="0" Grid.Column="2" Content="Browse" Click="BrowseJournalFolderButton_Click" />
+
+                            <Label Grid.Row="1" Grid.Column="0" Content="Input" />
+                            <TextBox x:Name="ScreenshotInputTextBox" Grid.Row="1" Grid.Column="1" />
+                            <Button Grid.Row="1" Grid.Column="2" Content="Browse" Click="BrowseScreenshotInputButton_Click" />
+
+                            <Label Grid.Row="2" Grid.Column="0" Content="Output" />
+                            <TextBox x:Name="ScreenshotOutputTextBox" Grid.Row="2" Grid.Column="1" />
+                            <Button Grid.Row="2" Grid.Column="2" Content="Browse" Click="BrowseScreenshotOutputButton_Click" />
+
+                            <Label Grid.Row="3" Grid.Column="0" Content="Filename" />
+                            <TextBox x:Name="ScreenshotFormatTextBox" Grid.Row="3" Grid.Column="1" />
+                            <TextBlock Grid.Row="3" Grid.Column="2" Text="%s system, %Y %m %d %H %M %S" Foreground="{DynamicResource MutedTextBrush}" Margin="8,0,0,0" />
+                        </Grid>
+                    </GroupBox>
+
+                    <Border Grid.Row="1"
+                            Padding="8"
+                            Margin="0,0,0,8"
+                            Background="{DynamicResource PanelBrush}"
+                            BorderBrush="{DynamicResource BorderBrushSoft}"
+                            BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal">
+                                <CheckBox x:Name="ConvertScreenshotsCheckBox" Content="Move, convert, and rename BMP screenshots" IsChecked="True" IsEnabled="False" />
+                                <TextBlock x:Name="ScreenshotStatusText" Text="Stopped" Foreground="{DynamicResource MutedTextBrush}" Margin="12,0,0,0" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                <Button x:Name="ToggleScreenshotWatcherButton" Content="Restart Watcher" Click="ToggleScreenshotWatcherButton_Click" />
+                                <Button Content="Convert Existing" Click="ConvertExistingScreenshotsButton_Click" />
+                                <Button Content="Save Settings" Click="SaveSettingsButton_Click" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Row="2"
+                            Padding="10"
+                            Background="{DynamicResource PanelBrush}"
+                            BorderBrush="{DynamicResource BorderBrushSoft}"
+                            BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="Screenshot converter uses the current journal system in the output filename when %s is present." Foreground="{DynamicResource MutedTextBrush}" />
+                            <TextBlock Text="Elite's high-resolution BMP files are converted to PNG after the game finishes writing them." Foreground="{DynamicResource MutedTextBrush}" Margin="0,6,0,0" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <Border Grid.Row="3"
+                Padding="8,3"
+                Margin="0,4,0,0"
+                Background="{DynamicResource PanelBrush}"
+                BorderBrush="{DynamicResource BorderBrushSoft}"
+                BorderThickness="1">
+            <TextBlock x:Name="StatusText"
+                       Text="Ready."
+                       Foreground="{DynamicResource MutedTextBrush}"
+                       TextTrimming="CharacterEllipsis"
+                       ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
+                       VerticalAlignment="Center" />
+        </Border>
+
+    </Grid>
+</Window>

@@ -1,0 +1,19 @@
+# .NET build output
+**/bin/
+**/obj/
+**/publish/
+**/TestResults/
+
+# IDE and local user state
+.vs/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+EDPlotter.slnx
