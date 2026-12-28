@@ -331,14 +331,21 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <TextBlock x:Name="ExobiologyProfitText"
-                           Text="EXO-BIO PROFIT  ·  —"
+                           Text="EXO-BIO EARNINGS  ·  —"
                            Foreground="{DynamicResource AccentBrush}"
                            FontWeight="SemiBold"
-                           ToolTip="Current unsold exobiology scan value" />
+                           ToolTip="Estimated value of unsold exobiology scans since the last reset" />
+                <Button Grid.Column="1"
+                        Content="Reset Exo"
+                        Margin="10,0"
+                        Padding="8,3"
+                        ToolTip="Reset the exobiology earnings tally and start counting new scans"
+                        Click="ResetExobiologyEarningsButton_Click" />
                 <TextBlock x:Name="CurrentTemperatureText"
-                           Grid.Column="1"
+                           Grid.Column="2"
                            Text="TEMP  ·  K —  ·  C —  ·  F —"
                            Foreground="{DynamicResource TextBrush}"
                            FontWeight="SemiBold"

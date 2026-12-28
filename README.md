@@ -76,6 +76,8 @@ Open accepts EDPlotter carrier course files, JSON, CSV, and XLSX course lists. S
 
 The tab reads the current system, body, latitude, and longitude from Elite Dangerous journal and status data. Land on a body, enter a name, and choose **Save Current Location** to add the named point to the list. Saved locations persist with EDPlotter settings, including in portable mode. EDSCAN target details are optional and are not required to save locations.
 
+The **Reset Exo** button in the status bar clears the current estimated exobiology earnings tally. New organic scans after the reset are counted; journal history from before the reset is ignored when EDPlotter rebuilds its totals.
+
 ### Automation
 
 After a new FSD jump, EDPlotter can focus Elite Dangerous and send configured keyboard input:

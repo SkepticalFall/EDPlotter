@@ -130,6 +130,8 @@ public sealed class StatsTelemetryService : IDisposable
     private int _readQueued;
     private bool _disposed;
     private bool _eventInCurrentSession;
+    private bool _eventInExobiologyEarningsPeriod = true;
+    private DateTime? _exobiologyEarningsResetUtc;
 
     private string _commander = "Unknown commander";
     private string _gameMode = "Unknown";
@@ -293,6 +295,25 @@ public sealed class StatsTelemetryService : IDisposable
             _sessionOrganicSamples.Clear();
             _eventInCurrentSession = false;
             _statusMessage = "Session statistics reset";
+        }
+
+        Publish();
+    }
+
+    public void SetExobiologyEarningsResetUtc(DateTime? resetUtc)
+    {
+        lock (_gate)
+        {
+            _exobiologyEarningsResetUtc = resetUtc;
+        }
+    }
+
+    public void ResetExobiologyEarnings(DateTime resetUtc)
+    {
+        lock (_gate)
+        {
+            _exobiologyEarningsResetUtc = resetUtc;
+            _organicRewards.Clear();
         }
 
         Publish();
@@ -564,6 +585,8 @@ public sealed class StatsTelemetryService : IDisposable
             var eventName = GetString(root, "event") ?? string.Empty;
             var eventTimestamp = GetTimestamp(root);
             _lastJournalUtc = eventTimestamp ?? _lastJournalUtc;
+            _eventInExobiologyEarningsPeriod = _exobiologyEarningsResetUtc is null ||
+                eventTimestamp is { } exobiologyTimestamp && exobiologyTimestamp >= _exobiologyEarningsResetUtc.Value;
             _eventInCurrentSession = eventTimestamp is { } timestamp &&
                                      _sessionStartedUtc is { } sessionStarted &&
                                      timestamp >= sessionStarted;
@@ -1177,7 +1200,8 @@ public sealed class StatsTelemetryService : IDisposable
 
     private void HandleOrganicScan(JsonElement root)
     {
-        if (!string.Equals(GetString(root, "ScanType"), "Analyse", StringComparison.OrdinalIgnoreCase))
+        if (!_eventInExobiologyEarningsPeriod ||
+            !string.Equals(GetString(root, "ScanType"), "Analyse", StringComparison.OrdinalIgnoreCase))
         {
             return;
         }

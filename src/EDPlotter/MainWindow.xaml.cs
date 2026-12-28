@@ -203,6 +203,7 @@ public partial class MainWindow : Window
         LoadWorkspaceState();
         HookServices();
         _statsTelemetry.StateUpdated += StatsTelemetry_StateUpdated;
+        _statsTelemetry.SetExobiologyEarningsResetUtc(_settings.ExobiologyEarningsResetUtc);
         _statsTelemetry.Start(_settings.JournalFolder);
         _carrierTimer.Tick += (_, _) =>
         {
@@ -438,7 +439,7 @@ public partial class MainWindow : Window
             _currentLongitude = snapshot.Longitude;
             UpdateMiningPositionDisplay();
 
-            ExobiologyProfitText.Text = $"EXO-BIO PROFIT  ·  {snapshot.ExobiologyRewards:N0} CR";
+            ExobiologyProfitText.Text = $"EXO-BIO EARNINGS  ·  {snapshot.ExobiologyRewards:N0} CR";
             if (snapshot.CurrentSurfaceTemperatureKelvin is not { } kelvin)
             {
                 CurrentTemperatureText.Text = "TEMP  ·  K —  ·  C —  ·  F —";
@@ -449,6 +450,25 @@ public partial class MainWindow : Window
             var fahrenheit = celsius * (9d / 5d) + 32d;
             CurrentTemperatureText.Text = $"TEMP  ·  K {kelvin:N1}  ·  C {celsius:N1}  ·  F {fahrenheit:N1}";
         });
+    }
+
+    private void ResetExobiologyEarningsButton_Click(object sender, RoutedEventArgs e)
+    {
+        var previousResetUtc = _settings.ExobiologyEarningsResetUtc;
+        var resetUtc = DateTime.UtcNow;
+        _settings.ExobiologyEarningsResetUtc = resetUtc;
+
+        try
+        {
+            StorageService.SaveSettings(_settings);
+            _statsTelemetry.ResetExobiologyEarnings(resetUtc);
+            Log("Exobiology earnings reset. New organic scans will start the tally again.");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            _settings.ExobiologyEarningsResetUtc = previousResetUtc;
+            Log($"Could not reset exobiology earnings: {ex.Message}");
+        }
     }
 
     private void InitializeLookupDropdown()

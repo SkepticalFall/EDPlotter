@@ -63,4 +63,6 @@ public sealed class AppSettings
     public double LastEfficiency { get; set; } = 60;
 
     public long TradePlotterProfitTally { get; set; }
+
+    public DateTime? ExobiologyEarningsResetUtc { get; set; }
 }
