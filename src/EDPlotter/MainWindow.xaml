@@ -859,7 +859,7 @@
                 </Grid>
             </TabItem>
 
-            <TabItem x:Name="MiningTab" Header="Mining" Visibility="Collapsed">
+            <TabItem x:Name="MiningTab" Header="Surface Mining" Visibility="Visible">
                 <ScrollViewer VerticalScrollBarVisibility="Auto"
                               HorizontalScrollBarVisibility="Disabled">
                     <Grid Margin="16">
@@ -874,7 +874,7 @@
                         </Grid.RowDefinitions>
 
                         <StackPanel Margin="0,0,0,14">
-                            <TextBlock Text="MINING STATUS"
+                            <TextBlock Text="SURFACE MINING"
                                        Foreground="{DynamicResource AccentBrush}"
                                        FontSize="22"
                                        FontWeight="SemiBold" />
@@ -900,17 +900,17 @@
                                     <RowDefinition Height="Auto" />
                                 </Grid.RowDefinitions>
                                 <StackPanel>
-                                    <TextBlock Text="SURFACE TARGET"
+                                    <TextBlock Text="OPTIONAL EDSCAN TARGET"
                                                FontSize="12"
                                                FontWeight="SemiBold"
                                                Foreground="{DynamicResource AccentBrush}" />
                                     <TextBlock x:Name="MiningTargetTitleText"
-                                               Text="No target selected in EDSCAN"
+                                               Text="No external target selected"
                                                FontSize="18"
                                                FontWeight="SemiBold"
                                                Margin="0,4,0,0" />
                                     <TextBlock x:Name="MiningTargetDetailsText"
-                                               Text="Select a ⛏ body in EDSCAN and choose Use for Mining."
+                                               Text="Saved locations below work independently. An EDSCAN target can add mapped-body details."
                                                Foreground="{DynamicResource MutedTextBrush}"
                                                TextWrapping="Wrap"
                                                Margin="0,3,0,0" />
@@ -927,6 +927,76 @@
                                                HorizontalAlignment="Right"
                                                Margin="4,3,4,0" />
                                 </StackPanel>
+                                <Border Grid.Row="1"
+                                        Grid.ColumnSpan="2"
+                                        Margin="0,10,0,0"
+                                        Padding="10"
+                                        Background="{DynamicResource PanelBrush}"
+                                        BorderBrush="{DynamicResource BorderBrushSoft}"
+                                        BorderThickness="1">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="SAVE CURRENT SURFACE LOCATION"
+                                                   FontSize="12"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource AccentBrush}" />
+                                        <TextBlock x:Name="MiningCurrentPositionText"
+                                                   Grid.Row="1"
+                                                   Grid.ColumnSpan="2"
+                                                   Text="Waiting for journal location…"
+                                                   Foreground="{DynamicResource MutedTextBrush}"
+                                                   Margin="0,4,0,7"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                                        <TextBlock Grid.Row="2"
+                                                   Text="LOCATION NAME"
+                                                   Foreground="{DynamicResource MutedTextBrush}"
+                                                   FontSize="10"
+                                                   Margin="0,0,0,3" />
+                                        <TextBox x:Name="MiningLocationNameTextBox"
+                                                 Grid.Row="3"
+                                                 Margin="0,0,8,0"
+                                                 ToolTip="Name this saved surface location"
+                                                 AutomationProperties.Name="Surface location name" />
+                                        <Button Grid.Row="3"
+                                                Grid.Column="1"
+                                                Content="Save Current Location"
+                                                Click="SaveCurrentMiningLocationButton_Click" />
+                                        <DataGrid Grid.Row="4"
+                                                  Grid.ColumnSpan="2"
+                                                  Margin="0,8,0,0"
+                                                  Height="150"
+                                                  ItemsSource="{Binding MiningSavedLocations}"
+                                                  IsReadOnly="True"
+                                                  AutoGenerateColumns="False">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="1.2*" IsReadOnly="True" />
+                                                <DataGridTextColumn Header="System" Binding="{Binding SystemName}" Width="1.6*" IsReadOnly="True" />
+                                                <DataGridTextColumn Header="Body" Binding="{Binding BodyName}" Width="1.4*" IsReadOnly="True" />
+                                                <DataGridTextColumn Header="Latitude" Binding="{Binding Latitude, StringFormat=F6}" Width="100" IsReadOnly="True" />
+                                                <DataGridTextColumn Header="Longitude" Binding="{Binding Longitude, StringFormat=F6}" Width="100" IsReadOnly="True" />
+                                                <DataGridTextColumn Header="Saved" Binding="{Binding SavedUtc, StringFormat=g}" Width="132" IsReadOnly="True" />
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                        <TextBlock x:Name="MiningLocationSaveStatusText"
+                                                   Grid.Row="5"
+                                                   Grid.ColumnSpan="2"
+                                                   Text=""
+                                                   Foreground="{DynamicResource MutedTextBrush}"
+                                                   Margin="0,5,0,0" />
+                                    </Grid>
+                                </Border>
                                 <StackPanel Grid.Row="2"
                                             Grid.ColumnSpan="2"
                                             Orientation="Horizontal"

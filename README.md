@@ -72,6 +72,10 @@ Choose the carrier EDPlotter should track, then enter or use the current carrier
 
 Open accepts EDPlotter carrier course files, JSON, CSV, and XLSX course lists. Save writes an EDPlotter course file. **Export XLSX** exports the current target list. **Copy Discord Brief** copies a formatted carrier brief; the Cargo Manifest and Jump Log buttons open their detail views.
 
+### Surface Mining
+
+The tab reads the current system, body, latitude, and longitude from Elite Dangerous journal and status data. Land on a body, enter a name, and choose **Save Current Location** to add the named point to the list. Saved locations persist with EDPlotter settings, including in portable mode. EDSCAN target details are optional and are not required to save locations.
+
 ### Automation
 
 After a new FSD jump, EDPlotter can focus Elite Dangerous and send configured keyboard input:
@@ -90,7 +94,7 @@ Use **Browse** to set the journal, screenshot input, and output folders. **Resta
 
 ## Saving and exports
 
-EDPlotter keeps application preferences in `%APPDATA%\EDPlotter\settings.json` and route workspace state in `%APPDATA%\EDPlotter\workspace.json`. This includes automation settings, screenshot folders, route progress, and window position and size.
+EDPlotter keeps application preferences in `%APPDATA%\EDPlotter\settings.json`, route workspace state in `%APPDATA%\EDPlotter\workspace.json`, and saved mining locations in `%APPDATA%\EDPlotter\surface-mining-locations.json`. This includes automation settings, screenshot folders, route progress, saved surface coordinates, and window position and size.
 
 The route tabs can export XLSX files for use in Excel or other spreadsheet software:
 

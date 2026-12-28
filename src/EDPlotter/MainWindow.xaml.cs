@@ -145,6 +145,9 @@ public partial class MainWindow : Window
     private bool _hasMiningCargoSnapshot;
     private SurfaceMiningTarget? _miningTarget;
     private string? _miningTargetSignature;
+    private string _currentBody = string.Empty;
+    private double? _currentLatitude;
+    private double? _currentLongitude;
     private DateTime? _miningSessionStartedUtc;
     private DateTime? _miningSessionEndedUtc;
     private int _miningSessionStartingCargo;
@@ -179,6 +182,8 @@ public partial class MainWindow : Window
 
     public ObservableCollection<SurfaceMiningSiteNote> MiningSiteNotes { get; } = [];
 
+    public ObservableCollection<SurfaceMiningSavedLocation> MiningSavedLocations { get; } = [];
+
     public ObservableCollection<CarrierChoice> CarrierChoices { get; } = [];
 
     public MainWindow()
@@ -191,6 +196,8 @@ public partial class MainWindow : Window
         ApplyWindowIcon();
         RestoreWindowPlacement();
         DataContext = this;
+        LoadSurfaceMiningSavedLocations();
+        UpdateMiningPositionDisplay();
 
         ApplySettingsToUi();
         LoadWorkspaceState();
@@ -423,6 +430,14 @@ public partial class MainWindow : Window
 
         Dispatcher.Invoke(() =>
         {
+            _currentSystem = string.IsNullOrWhiteSpace(snapshot.CurrentSystem)
+                ? _currentSystem
+                : snapshot.CurrentSystem;
+            _currentBody = snapshot.CurrentBody;
+            _currentLatitude = snapshot.Latitude;
+            _currentLongitude = snapshot.Longitude;
+            UpdateMiningPositionDisplay();
+
             ExobiologyProfitText.Text = $"EXO-BIO PROFIT  ·  {snapshot.ExobiologyRewards:N0} CR";
             if (snapshot.CurrentSurfaceTemperatureKelvin is not { } kelvin)
             {
@@ -1172,6 +1187,79 @@ public partial class MainWindow : Window
         MiningCoordinatesTextBox.Clear();
         MiningNoteTextBox.Clear();
         Log($"Surface-mining note saved for {_miningTarget.BodyName}.");
+    }
+
+    private void SaveCurrentMiningLocationButton_Click(object sender, RoutedEventArgs e)
+    {
+        var name = MiningLocationNameTextBox.Text.Trim();
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            MiningLocationSaveStatusText.Text = "Enter a name for this location.";
+            MiningLocationNameTextBox.Focus();
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(_currentSystem) ||
+            string.IsNullOrWhiteSpace(_currentBody) ||
+            _currentLatitude is not { } latitude ||
+            _currentLongitude is not { } longitude)
+        {
+            MiningLocationSaveStatusText.Text = "Waiting for landed journal coordinates and body details.";
+            return;
+        }
+
+        var location = new SurfaceMiningSavedLocation
+        {
+            Name = name,
+            SystemName = _currentSystem,
+            BodyName = _currentBody,
+            Latitude = latitude,
+            Longitude = longitude,
+            SavedUtc = DateTime.UtcNow
+        };
+
+        MiningSavedLocations.Insert(0, location);
+        try
+        {
+            SurfaceMiningLocationStore.Save(MiningSavedLocations);
+            MiningLocationNameTextBox.Clear();
+            MiningLocationSaveStatusText.Text = $"Saved {location.Name}.";
+            Log($"Surface-mining location saved: {location.Name} in {location.SystemName} / {location.BodyName}.");
+        }
+        catch (IOException ex)
+        {
+            MiningSavedLocations.Remove(location);
+            MiningLocationSaveStatusText.Text = $"Could not save location: {ex.Message}";
+        }
+        catch (UnauthorizedAccessException ex)
+        {
+            MiningSavedLocations.Remove(location);
+            MiningLocationSaveStatusText.Text = $"Could not save location: {ex.Message}";
+        }
+    }
+
+    private void LoadSurfaceMiningSavedLocations()
+    {
+        MiningSavedLocations.Clear();
+        foreach (var location in SurfaceMiningLocationStore.Load().OrderByDescending(item => item.SavedUtc))
+        {
+            MiningSavedLocations.Add(location);
+        }
+    }
+
+    private void UpdateMiningPositionDisplay()
+    {
+        if (MiningCurrentPositionText is null)
+        {
+            return;
+        }
+
+        var system = string.IsNullOrWhiteSpace(_currentSystem) ? "Unknown system" : _currentSystem;
+        var body = string.IsNullOrWhiteSpace(_currentBody) ? "body unknown" : _currentBody;
+        var coordinates = _currentLatitude is { } latitude && _currentLongitude is { } longitude
+            ? $"Lat {latitude:F6}  ·  Long {longitude:F6}"
+            : "Coordinates unavailable; land on a body and wait for journal status";
+        MiningCurrentPositionText.Text = $"{system}  /  {body}  ·  {coordinates}";
     }
 
     private void ReplaceMiningSiteNotes(string targetIdentity)
